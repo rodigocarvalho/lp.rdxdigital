@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rodrigo Carvalho · Landing Pages que Vendem</title>
+<meta name="description" content="Landing pages de alta conversão pra transformar visitantes em clientes. Copy, design e rastreamento pensados pra vender.">
+<meta property="og:title" content="Rodrigo Carvalho · Landing Pages que Vendem">
+<meta property="og:description" content="Landing pages de alta conversão pro seu negócio vender mais.">
+<meta property="og:image" content="assets/hero.jpg">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" href="assets/favicon.png">
+<style>
+:root{--preto:#0B0B0B;--sup:#121318;--sup2:#181a21;--linha:rgba(255,255,255,.1);--linha2:rgba(255,255,255,.18);--branco:#fff;--azul:#0040FF;--azul2:#4D7CFF;--cinza:#9a9ca6;--cinza2:#62646e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--preto)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;color:var(--branco);background:transparent;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.mono{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif}
+
+/* fundo */
+.glow{position:absolute;inset:0 0 auto;height:1100px;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse 45% 28% at 50% 18%,rgba(0,64,255,.22),transparent 80%),
+             radial-gradient(ellipse 60% 45% at 50% 40%,rgba(77,124,255,.07),transparent 76%)}
+.grade{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;display:block;
+  -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 40%,#000 30%,rgba(0,0,0,.35) 100%);mask-image:radial-gradient(ellipse 85% 75% at 50% 40%,#000 30%,rgba(0,0,0,.35) 100%)}
+/* blur azul de fundo, suave */
+.bolhas{position:fixed;inset:0;pointer-events:none;z-index:-2;overflow:hidden}
+.bolhas i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.2;background:var(--azul);animation:flutua 18s ease-in-out infinite alternate}
+.bolhas i:nth-child(1){width:420px;height:420px;left:-140px;top:12%}
+.bolhas i:nth-child(2){width:380px;height:380px;right:-140px;top:48%;background:var(--azul2);opacity:.14;animation-delay:-6s}
+.bolhas i:nth-child(3){width:300px;height:300px;left:30%;bottom:-120px;opacity:.12;animation-delay:-11s}
+@keyframes flutua{to{transform:translate(40px,-50px) scale(1.12)}}
+.casca{width:min(100% - 40px,820px);margin:0 auto;position:relative}
+
+/* topo */
+.topo{height:96px;display:flex;align-items:center;justify-content:space-between}
+.marca{display:flex;align-items:center;gap:12px}
+.marca-l{width:auto;height:34px;display:block;filter:drop-shadow(0 0 14px rgba(0,64,255,.55))}
+.marca-t{font-weight:800;letter-spacing:.08em;font-size:15px;line-height:1.1}
+.marca-t small{display:block;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;font-weight:400;font-size:8px;letter-spacing:.28em;color:var(--cinza);margin-top:4px}
+.ig{height:42px;width:42px;border-radius:12px;border:1px solid var(--linha);background:rgba(24,25,30,.6);backdrop-filter:blur(14px);display:grid;place-items:center}
+.ig svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.7}
+
+/* hero */
+.hero{text-align:center;padding-top:6px}
+.foto-wrap{position:relative;width:min(100%,430px);margin:0 auto;aspect-ratio:1/1;border-radius:28px;overflow:hidden;border:1px solid var(--linha);
+  box-shadow:0 30px 80px -20px rgba(0,64,255,.45)}
+.foto-wrap img{width:100%;height:100%;object-fit:cover}
+.foto-wrap::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(to top,var(--preto),transparent)}
+.selo{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+  padding:10px 16px;border-radius:999px;background:rgba(14,16,24,.62);border:1px solid var(--linha2);backdrop-filter:blur(16px);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;font-size:10.5px;letter-spacing:.14em}
+.selo i{width:8px;height:8px;border-radius:50%;background:var(--azul2);box-shadow:0 0 0 0 rgba(77,124,255,.7);animation:pulso 1.8s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(77,124,255,.7)}70%{box-shadow:0 0 0 10px rgba(77,124,255,0)}100%{box-shadow:0 0 0 0 rgba(77,124,255,0)}}
+.nome{margin-top:30px;font-size:clamp(30px,7.6vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}
+.nome span{color:var(--azul2)}
+.arroba{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;font-size:13px;color:var(--cinza);margin-top:12px}
+.nums{display:flex;justify-content:center;gap:12px;margin-top:24px}
+.num{min-width:140px;padding:14px 18px;border-radius:18px;background:rgba(24,26,33,.55);border:1px solid var(--linha);backdrop-filter:blur(14px)}
+.num b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em}
+.num small{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;font-size:10px;letter-spacing:.2em;color:var(--cinza)}
+.bio{max-width:480px;margin:22px auto 0;font-weight:300;font-size:16px;line-height:1.6;color:#d0d2da}
+.bio b{font-weight:600;color:#fff}
+
+/* CTA principal */
+.cta-box{margin:34px auto 0;max-width:560px;padding:26px 22px 22px;border-radius:26px;background:linear-gradient(180deg,rgba(0,64,255,.16),rgba(0,64,255,.04));border:1px solid rgba(77,124,255,.35);text-align:center}
+.eyebrow{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;font-size:10.5px;letter-spacing:.22em;color:var(--azul2)}
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;height:60px;border-radius:16px;
+  background:var(--azul);font-weight:600;font-size:17px;box-shadow:0 12px 34px -8px rgba(0,64,255,.8);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:brilho 3.2s infinite}
+@keyframes brilho{0%,55%{left:-60%}100%{left:130%}}
+.btn svg{width:20px;height:20px}
+.cta-box p{margin-top:12px;font-size:13px;color:var(--cinza);font-weight:300}
+
+/* faixa */
+.final-s{margin-top:14px;font-size:13px;color:var(--cinza)}
+.car-bloco{width:100vw;margin:8px 0 0 calc(50% - 50vw);padding:34px 0 6px;display:flex;flex-direction:column;gap:12px}
+.car{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.car-t{display:flex;gap:12px;width:max-content;padding-right:12px;animation:rola 55s linear infinite}
+.car.rev .car-t{animation-direction:reverse}
+.car-t img{height:150px;width:auto;border-radius:14px;border:1px solid var(--linha);flex:none;display:block}
+@media(min-width:700px){.car-t img{height:200px}}
+@media(max-width:700px){.car-t{animation-duration:36.7s}}
+@media (prefers-reduced-motion:reduce){.car-t{animation:none}}
+.faixa-l{margin:46px auto 0;padding:0 20px;text-align:center;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--cinza)}
+.faixa{margin:14px 0 10px;border-block:1px solid var(--linha);overflow:hidden;white-space:nowrap;padding:16px 0;background:rgba(0,64,255,.05)}
+.faixa-t{display:inline-flex;align-items:center;gap:56px;padding-right:56px;animation:rola 40s linear infinite}
+.faixa-m{display:none}
+.faixa-m .faixa-t{display:flex;width:max-content;animation-duration:28.6s}
+.faixa-m .faixa-t+.faixa-t{margin-top:18px}
+.faixa-t.rev{animation-direction:reverse}
+@media(max-width:700px){.faixa:not(.faixa-m){display:none}.faixa-m{display:block}}
+.cl{flex:none;display:flex;align-items:center;height:30px;opacity:.7}
+.cl img{height:100%;width:auto}
+.cl-lg{height:46px}
+.cl-sq img{border-radius:8px}
+.cl-t{font-size:15px;letter-spacing:0;color:#fff;white-space:nowrap;gap:6px}
+.cl-t i{font-style:italic;font-weight:400;color:var(--cinza)}
+@keyframes rola{to{transform:translateX(-50%)}}
+
+/* seções */
+.sec{padding-top:56px}
+.sec-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.sec-top .eyebrow{display:block;margin-bottom:10px}
+.sec h2{font-size:clamp(32px,7vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.sec h2 span{color:var(--azul2)}
+.cont{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;font-size:11px;color:var(--cinza2);letter-spacing:.12em;white-space:nowrap}
+.sec-sub{color:var(--cinza);font-weight:300;font-size:15px;line-height:1.6;max-width:520px;margin-bottom:22px}
+
+/* card grande (mentoria) */
+.grande{display:block;border-radius:26px;overflow:hidden;border:1px solid var(--linha);background:var(--sup);transition:border-color .2s,transform .2s}
+.grande:hover{border-color:rgba(77,124,255,.6);transform:translateY(-3px)}
+.grande .img{aspect-ratio:3/2;overflow:hidden;position:relative}
+.grande .img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.grande:hover .img img{transform:scale(1.03)}
+.grande .img::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(to top,var(--sup),transparent)}
+.grande .corpo{padding:4px 24px 24px}
+.grande h3{font-size:26px;font-weight:800;letter-spacing:-.03em}
+.grande p{margin-top:8px;color:#c4c6cf;font-weight:300;line-height:1.6;font-size:15px}
+.btn-s{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:13px 20px;border-radius:13px;background:#fff;color:#0B0B0B;font-weight:600;font-size:14px}
+.btn-s svg{width:17px;height:17px}
+.btn-s.az{background:var(--azul);color:#fff}
+
+/* cards médios (serviços) */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.medio{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;border:1px solid var(--linha);background:var(--sup);transition:border-color .2s,transform .2s}
+.medio:hover{border-color:rgba(77,124,255,.6);transform:translateY(-3px)}
+.medio .img{aspect-ratio:4/3;overflow:hidden}
+.medio .img img{width:100%;height:100%;object-fit:cover}
+.medio .corpo{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.medio small{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;font-size:10px;letter-spacing:.18em;color:var(--azul2)}
+.medio h3{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.medio p{margin-top:6px;color:var(--cinza);font-weight:300;font-size:14px;line-height:1.55;flex:1}
+.link-s{margin-top:14px;font-weight:600;font-size:14px;color:#fff;display:inline-flex;align-items:center;gap:6px}
+.link-s svg{width:16px;height:16px;transition:transform .2s}
+.medio:hover .link-s svg,.linha-i:hover .link-s svg{transform:translateX(4px)}
+
+/* lista (produtos) */
+.lista{display:grid;gap:12px}
+.linha-i{display:flex;align-items:center;gap:16px;padding:14px;border-radius:20px;border:1px solid var(--linha);background:var(--sup);transition:border-color .2s,transform .2s}
+.linha-i:hover{border-color:rgba(77,124,255,.6);transform:translateY(-2px)}
+.thumb{width:92px;height:92px;border-radius:14px;overflow:hidden;flex:none;background:var(--azul);display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.linha-i .txt{flex:1;min-width:0}
+.linha-i small{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;font-size:10px;letter-spacing:.18em;color:var(--azul2)}
+.linha-i h3{font-size:18px;font-weight:700;letter-spacing:-.02em;margin-top:3px}
+.linha-i p{font-size:13.5px;color:var(--cinza);font-weight:300;margin-top:3px;line-height:1.45}
+.seta{width:22px;height:22px;stroke:var(--cinza);fill:none;stroke-width:1.8;flex:none}
+
+/* final */
+.final{margin-top:70px;padding:44px 24px;border-radius:28px;text-align:center;position:relative;overflow:hidden;border:1px solid rgba(77,124,255,.35);
+  background:radial-gradient(ellipse 70% 80% at 50% 0%,rgba(0,64,255,.35),transparent 70%),var(--sup)}
+.final h2{font-size:clamp(30px,7vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.final h2 span{color:var(--azul2)}
+.final p{margin:12px auto 0;max-width:420px;color:#c4c6cf;font-weight:300;line-height:1.6}
+.final .btn{max-width:420px;margin:22px auto 0}
+footer{text-align:center;padding:40px 0 120px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.14em;color:var(--cinza2)}
+footer b{display:block;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;font-size:14px;margin-bottom:8px}
+
+/* barra fixa */
+.fixo{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:20;width:min(100% - 28px,460px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.fixo.on{transform:translate(-50%,0)}
+.fixo a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-radius:18px;background:rgba(14,16,24,.78);border:1px solid var(--linha2);backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.fixo span{font-weight:600;font-size:14px}
+.fixo em{font-style:normal;display:inline-flex;align-items:center;gap:8px;background:var(--azul);padding:11px 16px;border-radius:12px;font-weight:600;font-size:14px}
+.fixo svg{width:18px;height:18px}
+
+/* entrada em blur */
+.proj{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+.proj::-webkit-scrollbar{display:none}
+.proj img{flex:0 0 78%;width:78%;scroll-snap-align:center;border-radius:18px;border:1px solid var(--linha);display:block}
+@media(min-width:700px){.proj{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.proj img{width:100%}}
+.btn{height:auto!important;min-height:60px;padding:14px 18px;text-align:center;line-height:1.25}
+.fixo a{padding:10px}
+.fixo span{text-align:center;font-size:14px;font-weight:700;line-height:1.25;color:#fff}
+.fixo em{justify-content:center;text-align:center;padding:13px 14px;line-height:1.2}
+footer{padding-bottom:100px!important}
+.pop-img{background:linear-gradient(180deg,#05070f,#0d1020)!important;display:grid;place-items:center;height:130px!important}
+.pop-img img{height:38px;width:auto}
+.pop-b{padding:26px 24px 24px!important}
+.pop-b small{display:inline-flex;align-items:center;gap:8px;color:#d4146a!important;font-weight:700}
+.pop-b small i{width:8px;height:8px;border-radius:50%;background:#ff2d6f;display:block;animation:pulsa 1.2s infinite}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(255,45,111,.6)}100%{box-shadow:0 0 0 10px rgba(255,45,111,0)}}
+/* popups escuros */
+.pop-c{background:#0d1020!important;color:#fff!important;border:1px solid rgba(77,124,255,.35);box-shadow:0 40px 100px -20px rgba(0,64,255,.65)!important}
+.pop-b{background:linear-gradient(180deg,#0d1020,#080b18)!important}
+.pop-b h3{color:#fff}.pop-b h3 span{color:#4D7CFF!important}
+.pop-b p{color:rgba(255,255,255,.7)!important}
+.pop-b small{color:#fff!important;background:#ff1f2d;padding:8px 12px;border-radius:8px;font-size:10px;letter-spacing:.08em;line-height:1.2}
+.pop-b small i{background:#fff!important}
+.pop-x{background:rgba(255,255,255,.16)!important}
+.dica{display:none;align-items:center;justify-content:center;gap:8px;margin-top:14px;color:#fff;font-weight:600;font-size:13px}
+.dica svg{width:20px;height:20px;color:var(--azul);animation:arr 1.1s ease-in-out infinite}
+@keyframes arr{0%,100%{transform:translateX(-4px)}50%{transform:translateX(6px)}}
+@media(max-width:699px){.dica{display:flex}}
+.btn-s{display:flex!important;width:fit-content;margin-left:auto!important;margin-right:auto!important}
+.btn,.fixo a,.fixo em,.btn-s{justify-content:center!important;text-align:center}
+.fixo a{justify-content:center!important}
+.final .btn{white-space:nowrap;font-size:clamp(12px,3.9vw,15px);padding-left:10px;padding-right:10px}
+.pop-c{max-height:calc(100vh - 32px);overflow-y:auto}
+.fm{display:grid;gap:12px;margin-top:16px;text-align:left}
+.fm label.f{display:block;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.85)}
+.fm input[type=text]{width:100%;margin-top:6px;height:48px;padding:0 14px;border-radius:13px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:15px;outline:none}
+.fm input[type=text]::placeholder{color:rgba(255,255,255,.35)}
+.fm input[type=text]:focus{border-color:#4D7CFF;box-shadow:0 0 0 3px rgba(77,124,255,.25)}
+.fm .q{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.85)}
+.fm .opc{display:flex;gap:8px;margin-top:6px}
+.fm .opc label{flex:1;cursor:pointer}
+.fm .opc input{position:absolute;opacity:0;pointer-events:none}
+.fm .opc span{display:flex;align-items:center;justify-content:center;height:46px;border-radius:13px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:600;font-size:15px;transition:.2s}
+.fm .opc input:checked+span{background:#0040FF;border-color:#4D7CFF;box-shadow:0 8px 22px -8px rgba(0,64,255,.9)}
+.fm .opc input:focus-visible+span{box-shadow:0 0 0 3px rgba(77,124,255,.4)}
+.fm .go{border:0;cursor:pointer;width:100%;font:inherit;font-weight:700;font-size:15.5px;margin-top:6px}
+.fm .err{display:none;color:#ff7a9c;font-size:12.5px;text-align:center}
+.fm .err.on{display:block}
+/* passo a passo */
+.passos{position:relative;isolation:isolate;display:grid;gap:12px}
+.passos::before{content:"";position:absolute;inset:-30px -10px;z-index:-1;background:radial-gradient(circle at 12% 18%,rgba(0,64,255,.55),transparent 42%),radial-gradient(circle at 88% 82%,rgba(77,124,255,.45),transparent 42%),radial-gradient(circle at 60% 40%,rgba(77,124,255,.2),transparent 40%);filter:blur(28px)}
+.passo{position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:16px;padding:20px 20px 22px;border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.06) 40%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.14) 100%);-webkit-backdrop-filter:blur(20px) saturate(1.8) brightness(1.08);backdrop-filter:blur(20px) saturate(1.8) brightness(1.08);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -1.5px 0 rgba(255,255,255,.1),inset 0 0 26px rgba(255,255,255,.07),0 12px 32px rgba(0,0,0,.35)}
+.passo::after{content:"";position:absolute;left:-20%;top:-60%;width:70%;height:120%;background:radial-gradient(ellipse,rgba(255,255,255,.18),transparent 65%);pointer-events:none}
+.passo .n{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:800;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.passo h3{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-bottom:6px}
+.passo p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.72)}
+.passo.dest{background:linear-gradient(135deg,#1E5BFF,#0040FF);border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 36px rgba(0,64,255,.5)}
+.passo.dest .n{background:#fff;color:#0040FF;border-color:#fff}
+.passo.dest p{color:#fff}
+.rv{opacity:0;filter:blur(14px);transform:translateY(18px);transition:opacity .8s,filter .8s,transform .8s}
+.rv.on{opacity:1;filter:none;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;filter:none;transform:none}.faixa-t,.btn::before,.selo i{animation:none}}
+
+/* caixas em vidro jateado */
+.num,.cta-box,.grande,.medio,.linha-i,.final,.ig{
+  background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 55%,rgba(77,124,255,.05));
+  border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 50px -24px rgba(0,0,0,.8)}
+.cta-box{background:linear-gradient(160deg,rgba(77,124,255,.22),rgba(0,64,255,.06) 60%,rgba(255,255,255,.03));border-color:rgba(77,124,255,.45)}
+.final{background:radial-gradient(ellipse 70% 80% at 50% 0%,rgba(0,64,255,.38),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border-color:rgba(77,124,255,.45)}
+.grande .img::after{background:linear-gradient(to top,rgba(20,22,30,.95),transparent)}
+.grande:hover,.medio:hover,.linha-i:hover{border-color:rgba(77,124,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 60px -20px rgba(0,64,255,.45)}
+
+@media (max-width:620px){
+  .duo{grid-template-columns:1fr}
+  .nums .num{min-width:0;flex:1}
+  .cont{display:none}
+  .thumb{width:78px;height:78px}
+}
+
+/* pop-up do Muse */
+.pop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(5,6,10,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s}
+.pop.on{opacity:1;pointer-events:auto}
+.pop-c{width:min(100%,420px);border-radius:28px;overflow:hidden;background:#fff;color:#0B0B0B;text-align:center;transform:translateY(24px) scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 40px 100px -20px rgba(0,64,255,.6)}
+.pop.on .pop-c{transform:none}
+.pop-img{position:relative;height:200px;background:url(assets/muse-mascote.jpg) 45% 35%/cover}
+.pop-logo{position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);width:80px;height:80px;border-radius:22px;background:linear-gradient(180deg,#fff,#eef0f4);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,40,160,.5)}
+.pop-logo img{width:72%}
+.pop-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;border:0;font-size:18px;cursor:pointer}
+.pop-b{padding:52px 24px 24px;background:linear-gradient(180deg,#fff,#E9EFFF)}
+.pop-b small{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;font-size:10.5px;letter-spacing:.2em;color:#0040FF}
+.pop-b h3{font-size:27px;font-weight:800;letter-spacing:-.04em;line-height:1.08;margin-top:8px}
+.pop-b h3 span{color:#0040FF}
+.pop-b p{font-size:14.5px;color:#5f6370;margin-top:10px;line-height:1.5}
+.pop-b .go{white-space:nowrap;font-size:clamp(11px,3.3vw,13px)!important;display:flex;align-items:center;justify-content:center;height:54px;margin-top:20px;border-radius:15px;background:#0040FF;color:#fff;font-weight:700;font-size:15.5px;letter-spacing:.02em;box-shadow:0 12px 30px -10px rgba(0,64,255,.9)}
+.pop-b .ou{display:block;width:100%;margin-top:10px;height:46px;border-radius:13px;border:1px solid rgba(11,11,11,.14);background:transparent;font:inherit;font-weight:600;font-size:14px;color:#0B0B0B;cursor:pointer}
+.cta-box .pres{display:block;background:none;color:#fff;padding:0;font-weight:700;letter-spacing:.04em;font-size:clamp(15px,4.6vw,19px);line-height:1.3;text-transform:none}
+.selo{font-size:9.5px!important;letter-spacing:.08em!important;padding:9px 13px!important;max-width:calc(100% - 20px)}
+
+.cta-box{position:relative}
+.gift{position:absolute;top:-34px;right:-4px;width:64px;height:70px;perspective:420px;pointer-events:none;z-index:3;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.g3{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(30deg);animation:gir 8s linear infinite}
+@keyframes gir{to{transform:rotateX(-20deg) rotateY(390deg)}}
+.cb{position:absolute;left:50%;width:var(--w);height:var(--h);transform-style:preserve-3d}
+.cb i{position:absolute;left:0;top:0;width:var(--w);height:var(--h);backface-visibility:hidden;--c:#e5122b;--rb:#fff;
+ background:linear-gradient(90deg,transparent 41%,var(--rb) 41%,var(--rb) 59%,transparent 59%),linear-gradient(var(--c),var(--c))}
+.cb .f{transform:translateZ(calc(var(--w)/2))}
+.cb .b{transform:rotateY(180deg) translateZ(calc(var(--w)/2));filter:brightness(.75)}
+.cb .l{transform:rotateY(-90deg) translateZ(calc(var(--w)/2));filter:brightness(.62)}
+.cb .r{transform:rotateY(90deg) translateZ(calc(var(--w)/2));filter:brightness(.85)}
+.cb .t{height:var(--w);top:calc((var(--h) - var(--w))/2);transform:rotateX(90deg) translateZ(calc(var(--h)/2));filter:brightness(1.25);
+ background:linear-gradient(90deg,transparent 41%,var(--rb) 41%,var(--rb) 59%,transparent 59%),linear-gradient(0deg,transparent 41%,var(--rb) 41%,var(--rb) 59%,transparent 59%),linear-gradient(var(--c),var(--c))}
+.cb.lid i{--c:#ff2a40}
+.gift b{position:absolute;left:50%;top:3px;width:15px;height:11px;border:4px solid #fff;border-radius:50%;margin-left:-16px;transform-origin:100% 100%;transform:rotate(-28deg)}
+.gift b.lp2{margin-left:1px;transform-origin:0 100%;transform:rotate(28deg)}
+@media (prefers-reduced-motion:reduce){.g3{animation:none}}
+/* botões laranja */
+.btn,.btn-s.az,.pop-b .go,.fm .go,.fixo em{background:#FF7A1A!important;color:#fff!important;box-shadow:0 12px 30px -8px rgba(255,122,26,.7)!important;font-weight:700}
+.btn svg,.fixo em svg{color:#fff}
+</style>
+</head>
+<body>
+<div class="bolhas" aria-hidden="true"><i></i><i></i><i></i></div><div class="glow"></div><canvas class="grade" id="rede" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wpp" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.9zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="casca">
+  <header class="topo">
+    <a class="marca" href="#topo" id="topo">
+      <img class="marca-l" src="assets/logo-rdx.png" alt="RDX Digital">
+    </a>
+    <a class="ig" href="#" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="#fff"/></svg>
+    </a>
+  </header>
+
+  <section class="hero">
+    <div class="foto-wrap rv">
+      <img src="assets/hero.jpg" alt="Rodrigo Carvalho" fetchpriority="high">
+      <div class="selo"><i></i>LANDING PAGES DE ALTA CONVERSÃO</div>
+    </div>
+    <h1 class="nome rv"><span>Landing pages e sites</span> que transformam <span>visitantes em clientes</span></h1>
+    <div class="arroba rv">@rodigocarvalho</div>
+    <p class="bio rv">Páginas feitas pra <b>converter</b>, com copy, design e rastreamento pensados em <b>vender mais</b>. Pare de perder cliente por causa de uma página que não convence.</p>
+
+    <div class="cta-box rv">
+      <div class="gift" aria-hidden="true"><div class="g3"><div class="cb body" style="--w:40px;--h:30px;top:23px;margin-left:-20px"><i class="f"></i><i class="b"></i><i class="l"></i><i class="r"></i><i class="t"></i></div><div class="cb lid" style="--w:46px;--h:11px;top:13px;margin-left:-23px"><i class="f"></i><i class="b"></i><i class="l"></i><i class="r"></i><i class="t"></i></div><b class="lp1"></b><b class="lp2"></b></div></div>
+      <div class="eyebrow pres">Um presente meu pra você:<br>ESTRATÉGIA GRATUITA</div>
+      <a class="btn" href="#form">
+        Quero agendar agora
+      </a>
+      <p>Você recebe um plano de página sob medida pro seu negócio</p>
+    </div>
+  </section>
+</div>
+
+<p class="faixa-l">Negócios que já decidiram vender mais conosco</p>
+<div class="faixa" aria-label="Empresas atendidas"><div class="faixa-t">
+  <span class="cl "><img src="assets/client-farmacia.png" alt="Farmácia Ultra Brasil Popular"></span>
+  <span class="cl "><img src="assets/client-lmresiduos.png" alt="LM Resíduos"></span>
+  <span class="cl cl-t"><b>Nutricionista</b> <i>Gabriella De Siervi</i></span>
+  <span class="cl cl-lg"><img src="assets/client-hauoli.png" alt="Hau'óli"></span>
+  <span class="cl cl-lg"><img src="assets/client-vitoriapattas.png" alt="Vitória Pattas Nutrição e Bem-Estar"></span>
+  <span class="cl "><img src="assets/client-lavme.png" alt="Lav.me"></span>
+  <span class="cl cl-lg cl-sq"><img src="assets/client-mpboards.png" alt="MP Boards"></span>
+  <span class="cl cl-t"><b>Nutricionista</b> <i>Bianca Fernandes</i></span>
+  <span class="cl cl-lg"><img src="assets/client-bsa.png" alt="BSA Tecnologia e Segurança"></span>
+  <span class="cl "><img src="assets/client-farmacia.png" alt="Farmácia Ultra Brasil Popular"></span>
+  <span class="cl "><img src="assets/client-lmresiduos.png" alt="LM Resíduos"></span>
+  <span class="cl cl-t"><b>Nutricionista</b> <i>Gabriella De Siervi</i></span>
+  <span class="cl cl-lg"><img src="assets/client-hauoli.png" alt="Hau'óli"></span>
+  <span class="cl cl-lg"><img src="assets/client-vitoriapattas.png" alt="Vitória Pattas Nutrição e Bem-Estar"></span>
+  <span class="cl "><img src="assets/client-lavme.png" alt="Lav.me"></span>
+  <span class="cl cl-lg cl-sq"><img src="assets/client-mpboards.png" alt="MP Boards"></span>
+  <span class="cl cl-t"><b>Nutricionista</b> <i>Bianca Fernandes</i></span>
+  <span class="cl cl-lg"><img src="assets/client-bsa.png" alt="BSA Tecnologia e Segurança"></span>
+</div></div>
+<div class="faixa faixa-m" aria-label="Empresas atendidas">
+<div class="faixa-t "><span class="cl "><img src="assets/client-farmacia.png" alt="Farmácia Ultra Brasil Popular"></span><span class="cl "><img src="assets/client-lmresiduos.png" alt="LM Resíduos"></span><span class="cl cl-t"><b>Nutricionista</b> <i>Gabriella De Siervi</i></span><span class="cl cl-lg"><img src="assets/client-hauoli.png" alt="Hau'óli"></span><span class="cl cl-lg"><img src="assets/client-bsa.png" alt="BSA Tecnologia e Segurança"></span><span class="cl "><img src="assets/client-farmacia.png" alt="Farmácia Ultra Brasil Popular"></span><span class="cl "><img src="assets/client-lmresiduos.png" alt="LM Resíduos"></span><span class="cl cl-t"><b>Nutricionista</b> <i>Gabriella De Siervi</i></span><span class="cl cl-lg"><img src="assets/client-hauoli.png" alt="Hau'óli"></span><span class="cl cl-lg"><img src="assets/client-bsa.png" alt="BSA Tecnologia e Segurança"></span><span class="cl "><img src="assets/client-farmacia.png" alt="Farmácia Ultra Brasil Popular"></span><span class="cl "><img src="assets/client-lmresiduos.png" alt="LM Resíduos"></span><span class="cl cl-t"><b>Nutricionista</b> <i>Gabriella De Siervi</i></span><span class="cl cl-lg"><img src="assets/client-hauoli.png" alt="Hau'óli"></span><span class="cl cl-lg"><img src="assets/client-bsa.png" alt="BSA Tecnologia e Segurança"></span><span class="cl "><img src="assets/client-farmacia.png" alt="Farmácia Ultra Brasil Popular"></span><span class="cl "><img src="assets/client-lmresiduos.png" alt="LM Resíduos"></span><span class="cl cl-t"><b>Nutricionista</b> <i>Gabriella De Siervi</i></span><span class="cl cl-lg"><img src="assets/client-hauoli.png" alt="Hau'óli"></span><span class="cl cl-lg"><img src="assets/client-bsa.png" alt="BSA Tecnologia e Segurança"></span></div>
+<div class="faixa-t rev"><span class="cl cl-lg"><img src="assets/client-vitoriapattas.png" alt="Vitória Pattas Nutrição e Bem-Estar"></span><span class="cl "><img src="assets/client-lavme.png" alt="Lav.me"></span><span class="cl cl-lg cl-sq"><img src="assets/client-mpboards.png" alt="MP Boards"></span><span class="cl cl-t"><b>Nutricionista</b> <i>Bianca Fernandes</i></span><span class="cl cl-lg"><img src="assets/client-vitoriapattas.png" alt="Vitória Pattas Nutrição e Bem-Estar"></span><span class="cl "><img src="assets/client-lavme.png" alt="Lav.me"></span><span class="cl cl-lg cl-sq"><img src="assets/client-mpboards.png" alt="MP Boards"></span><span class="cl cl-t"><b>Nutricionista</b> <i>Bianca Fernandes</i></span><span class="cl cl-lg"><img src="assets/client-vitoriapattas.png" alt="Vitória Pattas Nutrição e Bem-Estar"></span><span class="cl "><img src="assets/client-lavme.png" alt="Lav.me"></span><span class="cl cl-lg cl-sq"><img src="assets/client-mpboards.png" alt="MP Boards"></span><span class="cl cl-t"><b>Nutricionista</b> <i>Bianca Fernandes</i></span><span class="cl cl-lg"><img src="assets/client-vitoriapattas.png" alt="Vitória Pattas Nutrição e Bem-Estar"></span><span class="cl "><img src="assets/client-lavme.png" alt="Lav.me"></span><span class="cl cl-lg cl-sq"><img src="assets/client-mpboards.png" alt="MP Boards"></span><span class="cl cl-t"><b>Nutricionista</b> <i>Bianca Fernandes</i></span></div>
+</div>
+
+<div class="casca">
+
+  <section class="sec">
+    <div class="sec-top rv"><div><span class="eyebrow">LANDING PAGES</span><h2>Páginas que vendem</h2></div></div>
+    <a class="grande rv" href="#form">
+      <div class="img"><img src="assets/sites.jpg" alt="Landing pages de alta conversão" style="object-position:50% 50%" loading="lazy"></div>
+      <div class="corpo">
+        <h3>Landing page de alta conversão</h3>
+        <p>Uma página única, objetiva e rápida, construída pra levar quem chega até o seu WhatsApp, com copy persuasiva e design que passa confiança.</p>
+        <span class="btn-s az">Quero um site de alta conversão</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="sec">
+    <div class="sec-top rv"><div><span class="eyebrow">O QUE VOCÊ RECEBE</span><h2>Na sua página<span>.</span></h2></div></div>
+    <div class="lista">
+      <div class="linha-i rv">
+        <div class="thumb"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div>
+        <div class="txt"><small>COPY</small><h3>Texto que convence</h3><p>Mensagem clara, objeções quebradas e chamada pra ação no ponto certo.</p></div>
+      </div>
+      <div class="linha-i rv">
+        <div class="thumb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <div class="txt"><small>DESIGN</small><h3>Visual que passa confiança</h3><p>Layout limpo, rápido no celular e alinhado à identidade do seu negócio.</p></div>
+      </div>
+      <div class="linha-i rv">
+        <div class="thumb"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div>
+        <div class="txt"><small>RESULTADO</small><h3>Rastreamento até o WhatsApp</h3><p>Você sabe de onde vem cada contato e quanto custa trazer cada um.</p></div>
+      </div>
+      <div class="linha-i rv">
+        <div class="thumb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+        <div class="txt"><small>NO AR</small><h3>Domínio e hospedagem configurados</h3><p>Sua página entregue funcionando, sem você se preocupar com a parte técnica.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-top rv"><div><span class="eyebrow">PASSO A PASSO</span><h2>Três passos. O primeiro é <span>um presente meu pra você</span>.</h2></div></div>
+    <div class="passos">
+      <div class="passo dest rv"><b class="n">1</b><div><h3>Consultoria gratuita</h3><p>Um bate-papo pra entender o seu negócio e você já sair com um <b>projeto traçado</b> pra vender mais.</p></div></div>
+      <div class="passo rv"><b class="n">2</b><div><h3>Briefing estratégico</h3><p>Levantamos objetivos, público e oferta pra montar a estrutura certa pro seu negócio.</p></div></div>
+      <div class="passo rv"><b class="n">3</b><div><h3>Entrega e otimizações</h3><p>Você recebe tudo no ar e seguimos ajustando pra converter cada vez mais.</p></div></div>
+    </div>
+  </section>
+
+  <div class="car-bloco">
+<div class="car "><div class="car-t"><img src="assets/ex-ihmob.jpg" alt="Site ihMob Soluções Imobiliárias" loading="lazy"><img src="assets/ex-refadv.jpg" alt="Site REFADV advocacia" loading="lazy"><img src="assets/ex-rafael-monteiro.jpg" alt="Site Dr. Rafael Monteiro" loading="lazy"><img src="assets/ex-case.jpg" alt="Site Seja seu maior case" loading="lazy"><img src="assets/ex-ihmob.jpg" alt="Site ihMob Soluções Imobiliárias" loading="lazy"><img src="assets/ex-refadv.jpg" alt="Site REFADV advocacia" loading="lazy"><img src="assets/ex-rafael-monteiro.jpg" alt="Site Dr. Rafael Monteiro" loading="lazy"><img src="assets/ex-case.jpg" alt="Site Seja seu maior case" loading="lazy"><img src="assets/ex-ihmob.jpg" alt="Site ihMob Soluções Imobiliárias" loading="lazy"><img src="assets/ex-refadv.jpg" alt="Site REFADV advocacia" loading="lazy"><img src="assets/ex-rafael-monteiro.jpg" alt="Site Dr. Rafael Monteiro" loading="lazy"><img src="assets/ex-case.jpg" alt="Site Seja seu maior case" loading="lazy"><img src="assets/ex-ihmob.jpg" alt="Site ihMob Soluções Imobiliárias" loading="lazy"><img src="assets/ex-refadv.jpg" alt="Site REFADV advocacia" loading="lazy"><img src="assets/ex-rafael-monteiro.jpg" alt="Site Dr. Rafael Monteiro" loading="lazy"><img src="assets/ex-case.jpg" alt="Site Seja seu maior case" loading="lazy"></div></div>
+<div class="car rev"><div class="car-t"><img src="assets/ex-dra-naiara.jpg" alt="Site Dra. Naiara" loading="lazy"><img src="assets/ex-walczak.jpg" alt="Site Qualato Walczak Medicina e Bem-Estar" loading="lazy"><img src="assets/ex-vitoria-pattas.jpg" alt="Site Vitória Pattas Nutrição" loading="lazy"><img src="assets/ex-edv.jpg" alt="Site EDV Estrutura Posicionamento e Vendas" loading="lazy"><img src="assets/ex-dra-naiara.jpg" alt="Site Dra. Naiara" loading="lazy"><img src="assets/ex-walczak.jpg" alt="Site Qualato Walczak Medicina e Bem-Estar" loading="lazy"><img src="assets/ex-vitoria-pattas.jpg" alt="Site Vitória Pattas Nutrição" loading="lazy"><img src="assets/ex-edv.jpg" alt="Site EDV Estrutura Posicionamento e Vendas" loading="lazy"><img src="assets/ex-dra-naiara.jpg" alt="Site Dra. Naiara" loading="lazy"><img src="assets/ex-walczak.jpg" alt="Site Qualato Walczak Medicina e Bem-Estar" loading="lazy"><img src="assets/ex-vitoria-pattas.jpg" alt="Site Vitória Pattas Nutrição" loading="lazy"><img src="assets/ex-edv.jpg" alt="Site EDV Estrutura Posicionamento e Vendas" loading="lazy"><img src="assets/ex-dra-naiara.jpg" alt="Site Dra. Naiara" loading="lazy"><img src="assets/ex-walczak.jpg" alt="Site Qualato Walczak Medicina e Bem-Estar" loading="lazy"><img src="assets/ex-vitoria-pattas.jpg" alt="Site Vitória Pattas Nutrição" loading="lazy"><img src="assets/ex-edv.jpg" alt="Site EDV Estrutura Posicionamento e Vendas" loading="lazy"></div></div>
+</div>
+
+  <section class="sec">
+    <div class="sec-top rv"><div><span class="eyebrow">PROJETO POR DENTRO</span><h2>Veja uma página que vende<span>.</span></h2></div></div>
+    <div class="proj rv">
+      <img src="assets/ex-slide-2.jpg" alt="Landing page em notebook e celular" loading="lazy">
+      <img src="assets/ex-slide-3.jpg" alt="Landing page completa, do topo ao rodapé" loading="lazy">
+      <img src="assets/ex-slide-4.jpg" alt="Página de vendas em notebook" loading="lazy">
+    </div>
+    <div class="dica"><span>Arraste para o lado</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  </section>
+
+  <section class="final rv">
+    <span class="eyebrow">VAMOS CONVERSAR</span>
+    <h2 style="margin-top:12px">Qual a decisão que falta pra você <span>elevar o nível</span> do seu negócio?</h2>
+    <p>Me chama no WhatsApp pra eu ver como posso te ajudar.</p>
+    <a class="btn" href="#form">Quero vender mais com minha página</a>
+    <p class="final-s">Você recebe um plano de página sob medida pro seu negócio</p>
+  </section>
+
+  <footer><img src="assets/logo-rdx.png" alt="RDX Digital" style="height:30px;width:auto;display:block;margin:0 auto 12px">LANDING PAGES QUE VENDEM<br><br>© 2026 RDX DIGITAL</footer>
+</div>
+
+<div class="fixo" id="fixo"><a href="#form">
+  <em>Agendar uma estratégia gratuita</em>
+</a></div>
+
+<script>
+/* rede curva: quadrados menores no meio, esticando pras bordas, com ondulação leve */
+(()=>{const c=document.getElementById('rede'),x=c.getContext('2d');let W,H,D,t=0;
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tam(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
+function ponto(u,v){ // u,v de -1 a 1 na grade "plana"
+  const r2=u*u+v*v,k=1+1.1*r2;                // pincushion: estica nas bordas
+  const onda=Math.sin(r2*3.2-t)*.018;          // ondulação que se abre do centro
+  const s=k+onda,R=Math.max(W,H)*.62;
+  return [W/2+u*s*R, H*.42+v*s*R];
+}
+function desenha(){x.clearRect(0,0,W,H);const N=Math.max(14,Math.round(Math.max(W,H)/70)),P=60;
+  x.lineWidth=1;
+  for(let pass=0;pass<2;pass++)for(let i=-N;i<=N;i++){const a=i/N;x.beginPath();
+    for(let j=0;j<=P;j++){const b=-1+2*j/P,[px,py]=pass?ponto(a,b):ponto(b,a);j?x.lineTo(px,py):x.moveTo(px,py)}
+    const al=.17-.07*Math.abs(a);x.strokeStyle=`rgba(140,165,255,${al.toFixed(3)})`;x.stroke()}
+}
+function loop(){t+=.012;desenha();if(!calmo)requestAnimationFrame(loop)}
+tam();addEventListener('resize',()=>{tam();desenha()});loop();})();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.closest('.hero')?i*90:0)+'ms';io.observe(el)});
+const fx=document.getElementById('fixo'),cta=document.querySelector('.cta-box');
+fx.classList.add('on');
+</script>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="Agendar estratégia gratuita">
+  <div class="pop-c">
+    <div class="pop-img"><button class="pop-x" id="popX" aria-label="Fechar">✕</button><img src="assets/logo-rdx.png" alt="RDX Digital"></div>
+    <div class="pop-b">
+      <small><i></i>AS VAGAS DESSA SEMANA ESTÃO ACABANDO</small>
+      <h3>Agendar uma estratégia gratuita <span>pro seu site</span></h3>
+      <p>Garanta a sua vaga antes que acabe e saia do bate-papo com um projeto traçado pra vender mais.</p>
+      <a class="go" href="#form" id="popGo">AGENDAR ESTRATÉGIA GRATUITA</a>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+(()=>{const p=document.getElementById('pop');const f=()=>{p.classList.remove('on');try{sessionStorage.setItem('popLP','1')}catch(e){}};
+try{if(sessionStorage.getItem('popLP'))return}catch(e){}
+setTimeout(()=>p.classList.add('on'),700);
+document.getElementById('popX').onclick=f;
+p.addEventListener('click',e=>{if(e.target===p)f()});addEventListener('keydown',e=>{if(e.key==='Escape')f()});})();
+</script>
+<div class="pop" id="form" role="dialog" aria-modal="true" aria-label="Agendar estratégia gratuita">
+  <div class="pop-c">
+    <div class="pop-img"><button class="pop-x" id="formX" aria-label="Fechar" type="button">✕</button><img src="assets/logo-rdx.png" alt="RDX Digital"></div>
+    <div class="pop-b">
+      <small><i></i>AS VAGAS DESSA SEMANA ESTÃO ACABANDO</small>
+      <h3>Agende sua estratégia <span>gratuita</span></h3>
+      <p>Responda rapidinho pra gente entender o seu momento.</p>
+      <form class="fm" id="fm" novalidate>
+        <label class="f">Nome<input type="text" name="nome" placeholder="Seu nome" autocomplete="name" required></label>
+        <label class="f">Nome da empresa<input type="text" name="empresa" placeholder="Nome da sua empresa" autocomplete="organization" required></label>
+        <label class="f">Instagram da empresa<input type="text" name="insta" placeholder="@suaempresa" autocapitalize="none" required></label>
+        <div><div class="q">Já tem site ou landing page?</div><div class="opc"><label><input type="radio" name="site" value="Sim" required><span>Sim</span></label><label><input type="radio" name="site" value="Não"><span>Não</span></label></div></div>
+        <div><div class="q">Já investe em anúncios (Google ou Meta)?</div><div class="opc"><label><input type="radio" name="ads" value="Sim" required><span>Sim</span></label><label><input type="radio" name="ads" value="Não"><span>Não</span></label></div></div>
+        <div class="err" id="fmErr">Preencha todos os campos pra continuar.</div>
+        <button class="go" type="submit">AGENDAR MINHA ESTRATÉGIA GRATUITA</button>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{const F=document.getElementById('form'),fm=document.getElementById('fm'),er=document.getElementById('fmErr'),P=document.getElementById('pop');
+const NUM='5571992547298';
+const abre=()=>{P.classList.remove('on');try{sessionStorage.setItem('popLP','1')}catch(e){}F.classList.add('on')};
+const fecha=()=>F.classList.remove('on');
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"],a[href="#form"]');if(a&&!a.closest('#form')){e.preventDefault();abre()}});
+document.getElementById('formX').onclick=fecha;
+F.addEventListener('click',e=>{if(e.target===F)fecha()});addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
+fm.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(fm);
+ const v=k=>(d.get(k)||'').toString().trim();
+ if(!v('nome')||!v('empresa')||!v('insta')||!v('site')||!v('ads')){er.classList.add('on');return}
+ er.classList.remove('on');
+ const t='Olá. Gostaria de ter uma página de alta conversão\n\nNome: '+v('nome')+'\nEmpresa: '+v('empresa')+'\nInstagram: '+v('insta')+'\nJá tem site ou landing page: '+v('site')+'\nJá investe em anúncios (Google ou Meta): '+v('ads');
+ const u='https://wa.me/'+NUM+'?text='+encodeURIComponent(t);const l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener';document.body.appendChild(l);l.click();l.remove();fecha();fm.reset()});
+})();
+</script>
+</body>
+</html>
